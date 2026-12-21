@@ -1,0 +1,58 @@
+id,level,tenses,es,it
+s001,A1-A2,presente,Hoy tengo mucho trabajo.,Oggi ho molto lavoro.
+s002,A1-A2,indefinido,Ayer fuimos al cine.,Ieri siamo andati al cinema.
+s003,A1-A2,imperfecto,"Cuando era pequeño, vivía cerca del mar.","Quando ero piccolo, vivevo vicino al mare."
+s004,A1-A2,futuroProximo,Mañana voy a llamar a mi hermana.,Domani chiamerò mia sorella.
+s005,A1-A2,subjuntivo,No creo que él tenga razón.,Non credo che abbia ragione.
+s006,A1-A2,presente,¿Puedes venir un momento?,Puoi venire un momento?
+s007,A1-A2,subjuntivoImperfecto|condicional,"Si tuviera más tiempo, aprendería italiano.","Se avessi più tempo, imparerei l'italiano."
+s008,A1-A2,perfecto,Ya hemos comido.,Abbiamo già mangiato.
+s009,A1-A2,imperativoAfirmativo,Dime la verdad.,Dimmi la verità.
+s010,A1-A2,subjuntivo,Espero que estés bien.,Spero che tu stia bene.
+s011,A1-A2,pluscuamperfecto,Nunca había visto algo así.,Non avevo mai visto una cosa del genere.
+s012,A1-A2,subjuntivo|imperativoAfirmativo,"Cuando llegues, avísame.","Quando arrivi, avvisami."
+s013,A1-A2,presente,¿Dónde está la estación?,Dov'è la stazione?
+s014,A1-A2,presente,Estoy buscando mis llaves.,Sto cercando le mie chiavi.
+s015,A1-A2,presente,Mi hermano trabaja en Madrid.,Mio fratello lavora a Madrid.
+s016,A1-A2,presente,¿Qué quieres beber?,Che cosa vuoi bere?
+s017,A1-A2,presente,No sé qué decir.,Non so cosa dire.
+s018,A1-A2,presente,Tenemos que salir ahora.,Dobbiamo uscire adesso.
+s019,A1-A2,presente,A veces voy al gimnasio después del trabajo.,A volte vado in palestra dopo il lavoro.
+s020,A1-A2,indefinido,El sábado pasado conocí a tus amigos.,Sabato scorso ho conosciuto i tuoi amici.
+s021,A1-A2,imperfecto,"Mientras cocinaba, escuchaba música.","Mentre cucinavo, ascoltavo musica."
+s022,A1-A2,perfecto,¿Has terminado ya?,Hai già finito?
+s023,A1-A2,futuroProximo,Esta noche vamos a cenar fuera.,Stasera andiamo a cenare fuori.
+s024,A1-A2,futuro,Mañana hará buen tiempo.,Domani farà bel tempo.
+s025,A1-A2,condicional,Me gustaría aprender otra lengua.,Mi piacerebbe imparare un'altra lingua.
+s026,A1-A2,subjuntivo,Es posible que lleguen tarde.,È possibile che arrivino tardi.
+s027,A1-A2,subjuntivo,Quiero que me digas la verdad.,Voglio che tu mi dica la verità.
+s028,A1-A2,subjuntivoImperfecto|condicional,"Si pudiera, viajaría más.","Se potessi, viaggerei di più."
+s029,A1-A2,imperativoNegativo,No te preocupes por eso.,Non preoccuparti di questo.
+s030,A1-A2,imperativoAfirmativo,Pon el libro sobre la mesa.,Metti il libro sul tavolo.
+s031,A1-A2,indefinido,Ayer no pude llamarte.,Ieri non sono riuscito a chiamarti.
+s032,A1-A2,imperfecto,"Cuando vivíamos aquí, íbamos a menudo a la playa.","Quando vivevamo qui, andavamo spesso in spiaggia."
+s033,A1-A2,presente,¿A qué hora empieza la película?,A che ora comincia il film?
+s034,A1-A2,presente,Estoy pensando en cambiar de trabajo.,Sto pensando di cambiare lavoro.
+s035,A1-A2,subjuntivo,Depende de cuánto cueste.,Dipende da quanto costa.
+s036,A1-A2,presente,Sueño con vivir cerca del mar.,Sogno di vivere vicino al mare.
+s037,A1-A2,indefinido,Hablé con ella ayer.,Ho parlato con lei ieri.
+s038,A1-A2,indefinido,Dejé de fumar hace dos años.,Ho smesso di fumare due anni fa.
+s039,A1-A2,imperativoNegativo,No olvides comprar pan.,Non dimenticare di comprare il pane.
+s040,A1-A2,presente,¿Te acuerdas de aquel día?,Ti ricordi di quel giorno?
+s041,A1-A2,presente,Tengo ganas de descansar.,Ho voglia di riposarmi.
+s042,A1-A2,imperfecto,Antes salíamos todos los viernes.,Prima uscivamo tutti i venerdì.
+s043,A1-A2,subjuntivo|imperativoAfirmativo,"Cuando tengas tiempo, llámame.","Quando avrai tempo, chiamami."
+s044,A1-A2,subjuntivo,Ojalá podamos vernos pronto.,Spero che possiamo vederci presto.
+s045,A1-A2,imperfecto,No sabía que estabas aquí.,Non sapevo che fossi qui.
+s046,A1-A2,pluscuamperfecto|indefinido,Ya había salido cuando llamaste.,Ero già uscito quando hai chiamato.
+s047,A1-A2,presente,¿Me puedes ayudar con esto?,Mi puoi aiutare con questo?
+s048,A1-A2,futuro,La semana que viene tendremos más tiempo.,La settimana prossima avremo più tempo.
+s049,A1-A2,subjuntivoPluscuamperfecto|condicionalCompuesto,"Si me lo hubieras dicho, habría venido.","Se me l'avessi detto, sarei venuto."
+s050,A1-A2,presente,Quiero hablar contigo.,Voglio parlare con te.
+s051,A1-A2,subjuntivo,No creo que sea una buena idea.,Non credo che sia una buona idea.
+s052,B1,indefinido|condicional,Me dijo que vendría al día siguiente.,Mi ha detto che sarebbe venuto il giorno dopo. | Mi disse che sarebbe venuto il giorno dopo.
+s053,B1,subjuntivo|futuro,"Aunque llueva, saldremos a pasear.","Anche se dovesse piovere, usciremo a fare una passeggiata. | Anche se piove, usciremo a fare una passeggiata."
+s054,B1,subjuntivo,Es importante que todos participen en la reunión.,È importante che tutti partecipino alla riunione.
+s055,B1,presente,Llevo dos años estudiando español.,Studio spagnolo da due anni.
+s056,B1,subjuntivoPluscuamperfecto|condicionalCompuesto,"Si hubiera sabido la verdad, no habría dicho nada.","Se avessi saputo la verità, non avrei detto niente. | Se avessi saputo la verità, non avrei detto nulla."
+s057,B1,imperfecto,"Cuando era joven, solía ir al trabajo en bicicleta.","Quando ero giovane, ero solito andare al lavoro in bicicletta. | Quando ero giovane, andavo al lavoro in bicicletta."

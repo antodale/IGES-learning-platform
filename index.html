@@ -8,15 +8,26 @@
 <title>Español · Allenatore di vocaboli</title><link rel="manifest" href="manifest.webmanifest"><link rel="stylesheet" href="styles.css">
 </head>
 <body>
-<header><div class="brand"><img src="icon-180.png" alt="" class="appicon"><div><div class="eyebrow">ESPAÑOL · ITALIANO · TEDESCO</div><h1>Allenatore di vocaboli</h1></div></div><button id="topNext" class="topnext" aria-label="Prossima parola">→</button></header>
+<header><div class="brand"><img src="icon-180.png" alt="" class="appicon"><div><div class="eyebrow">ESPAÑOL · ITALIANO · TEDESCO</div><h1>Allenatore di vocaboli</h1></div></div><button id="topNext" class="topnext" aria-label="Prossimo esercizio">→</button></header>
 <main>
-<section class="profilebar"><label>Profilo<select id="profile"></select></label><button id="addProfile" class="small">+ Profilo</button></section>
-<nav><button id="navLearn" class="navactive">Vocaboli</button><button id="navSentences">Frasi</button><button id="navConj">Verbi</button><button id="navGrammar">Grammatica</button><button id="navPreps">Preposizioni</button><button id="navSaved">Salvati</button></nav>
-<section id="learnPage"><div class="filters"><label>Categoria<select id="group"></select></label><label>Tema<select id="theme"></select></label><label>Ripasso<select id="mode"><option value="all">Tutte le parole</option><option value="wrong">Risposte errate</option><option value="skipped">Parole saltate</option></select></label><label hidden>Tipo di congiunzione<select id="conjFilter"><option value="all">Tutte</option><option value="coordinanti">Coordinanti</option><option value="subordinanti">Subordinanti</option><option value="causali">Causali</option><option value="temporali">Temporali</option><option value="condizionali">Condizionali</option><option value="concessive">Concessive</option></select></label><label class="searchlabel">Cerca<input id="search" placeholder="Cerca una parola…"></label></div><div id="count" class="count"></div><article id="card"></article></section>
-<section id="sentencesPage" hidden><div id="sentenceContent"></div></section>
-<section id="conjPage" hidden><div id="conjContent"></div></section>
-<section id="grammarPage" hidden><div id="grammarContent"></div></section>
-<section id="prepsPage" hidden><div id="prepsContent"></div></section>\n<section id="savedPage" hidden><div id="savedContent"></div></section>
-</main><footer>Progressi salvati su questo dispositivo e separati per profilo. Nessun limite giornaliero.</footer>
-<script src="data.js"></script><script src="conjugations.js"></script><script src="app.js"></script>
-<script>if("serviceWorker" in navigator && location.protocol!=="file:"){navigator.serviceWorker.register("./service-worker.js").catch(()=>{});}</script></body></html>
+<section class="profilebar">
+  <label>Profilo<select id="profile"></select></label><button id="addProfile" class="small">+ Profilo</button>
+  <label>Livello<select id="level"></select></label>
+</section>
+<!-- Navigation buttons and one <section> per page are created by js/main.js from the files in js/pages/. -->
+<nav id="nav"></nav>
+<div id="pages"></div>
+</main>
+<footer>Progressi salvati su questo dispositivo e separati per profilo. Nessun limite giornaliero.</footer>
+<!-- Order matters: data, then shared code, then the pages (menu order), then main.js. -->
+<script src="data/content.js"></script>
+<script src="js/core.js"></script>
+<script src="js/pages/vocab.js"></script>
+<script src="js/pages/sentences.js"></script>
+<script src="js/pages/verbs.js"></script>
+<script src="js/pages/grammar.js"></script>
+<script src="js/pages/preps.js"></script>
+<script src="js/pages/saved.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>

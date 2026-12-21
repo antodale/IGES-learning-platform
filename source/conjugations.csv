@@ -1,0 +1,272 @@
+verb,tense,f1,f2,f3,f4,f5,f6
+hablar,presente,hablo,hablas,habla,hablamos,habláis,hablan
+hablar,perfecto,he hablado,has hablado,ha hablado,hemos hablado,habéis hablado,han hablado
+hablar,indefinido,hablé,hablaste,habló,hablamos,hablasteis,hablaron
+hablar,futuro,hablaré,hablarás,hablará,hablaremos,hablaréis,hablarán
+hablar,condicional,hablaría,hablarías,hablaría,hablaríamos,hablaríais,hablarían
+hablar,subjuntivo,hable,hables,hable,hablemos,habléis,hablen
+hablar,subjuntivoPerfecto,haya hablado,hayas hablado,haya hablado,hayamos hablado,hayáis hablado,hayan hablado
+hablar,subjuntivoImperfecto,hablara,hablaras,hablara,habláramos,hablarais,hablaran
+hablar,participio,hablado,,,,,
+hablar,imperfecto,hablaba,hablabas,hablaba,hablábamos,hablabais,hablaban
+hablar,futuroProximo,voy a hablar,vas a hablar,va a hablar,vamos a hablar,vais a hablar,van a hablar
+hablar,pluscuamperfecto,había hablado,habías hablado,había hablado,habíamos hablado,habíais hablado,habían hablado
+hablar,imperativoAfirmativo,habla,hable,hablemos,hablad,hablen,
+hablar,imperativoNegativo,no hables,no hable,no hablemos,no habléis,no hablen,
+hablar,condicionalCompuesto,habría hablado,habrías hablado,habría hablado,habríamos hablado,habríais hablado,habrían hablado
+hablar,subjuntivoPluscuamperfecto,hubiera hablado,hubieras hablado,hubiera hablado,hubiéramos hablado,hubierais hablado,hubieran hablado
+comer,presente,como,comes,come,comemos,coméis,comen
+comer,perfecto,he comido,has comido,ha comido,hemos comido,habéis comido,han comido
+comer,indefinido,comí,comiste,comió,comimos,comisteis,comieron
+comer,futuro,comeré,comerás,comerá,comeremos,comeréis,comerán
+comer,condicional,comería,comerías,comería,comeríamos,comeríais,comerían
+comer,subjuntivo,coma,comas,coma,comamos,comáis,coman
+comer,subjuntivoPerfecto,haya comido,hayas comido,haya comido,hayamos comido,hayáis comido,hayan comido
+comer,subjuntivoImperfecto,comiera,comieras,comiera,comiéramos,comierais,comieran
+comer,participio,comido,,,,,
+comer,imperfecto,comía,comías,comía,comíamos,comíais,comían
+comer,futuroProximo,voy a comer,vas a comer,va a comer,vamos a comer,vais a comer,van a comer
+comer,pluscuamperfecto,había comido,habías comido,había comido,habíamos comido,habíais comido,habían comido
+comer,imperativoAfirmativo,come,coma,comamos,comed,coman,
+comer,imperativoNegativo,no comas,no coma,no comamos,no comáis,no coman,
+comer,condicionalCompuesto,habría comido,habrías comido,habría comido,habríamos comido,habríais comido,habrían comido
+comer,subjuntivoPluscuamperfecto,hubiera comido,hubieras comido,hubiera comido,hubiéramos comido,hubierais comido,hubieran comido
+vivir,presente,vivo,vives,vive,vivimos,vivís,viven
+vivir,perfecto,he vivido,has vivido,ha vivido,hemos vivido,habéis vivido,han vivido
+vivir,indefinido,viví,viviste,vivió,vivimos,vivisteis,vivieron
+vivir,futuro,viviré,vivirás,vivirá,viviremos,viviréis,vivirán
+vivir,condicional,viviría,vivirías,viviría,viviríamos,viviríais,vivirían
+vivir,subjuntivo,viva,vivas,viva,vivamos,viváis,vivan
+vivir,subjuntivoPerfecto,haya vivido,hayas vivido,haya vivido,hayamos vivido,hayáis vivido,hayan vivido
+vivir,subjuntivoImperfecto,viviera,vivieras,viviera,viviéramos,vivierais,vivieran
+vivir,participio,vivido,,,,,
+vivir,imperfecto,vivía,vivías,vivía,vivíamos,vivíais,vivían
+vivir,futuroProximo,voy a vivir,vas a vivir,va a vivir,vamos a vivir,vais a vivir,van a vivir
+vivir,pluscuamperfecto,había vivido,habías vivido,había vivido,habíamos vivido,habíais vivido,habían vivido
+vivir,imperativoAfirmativo,vive,viva,vivamos,vivid,vivan,
+vivir,imperativoNegativo,no vivas,no viva,no vivamos,no viváis,no vivan,
+vivir,condicionalCompuesto,habría vivido,habrías vivido,habría vivido,habríamos vivido,habríais vivido,habrían vivido
+vivir,subjuntivoPluscuamperfecto,hubiera vivido,hubieras vivido,hubiera vivido,hubiéramos vivido,hubierais vivido,hubieran vivido
+ser,presente,soy,eres,es,somos,sois,son
+ser,perfecto,he sido,has sido,ha sido,hemos sido,habéis sido,han sido
+ser,indefinido,fui,fuiste,fue,fuimos,fuisteis,fueron
+ser,imperfecto,era,eras,era,éramos,erais,eran
+ser,futuroProximo,voy a ser,vas a ser,va a ser,vamos a ser,vais a ser,van a ser
+ser,futuro,seré,serás,será,seremos,seréis,serán
+ser,condicional,sería,serías,sería,seríamos,seríais,serían
+ser,subjuntivo,sea,seas,sea,seamos,seáis,sean
+ser,subjuntivoImperfecto,fuera,fueras,fuera,fuéramos,fuerais,fueran
+ser,participio,sido,,,,,
+ser,pluscuamperfecto,había sido,habías sido,había sido,habíamos sido,habíais sido,habían sido
+ser,subjuntivoPerfecto,haya sido,hayas sido,haya sido,hayamos sido,hayáis sido,hayan sido
+ser,imperativoAfirmativo,sé,sea,seamos,sed,sean,
+ser,imperativoNegativo,no seas,no sea,no seamos,no seáis,no sean,
+ser,condicionalCompuesto,habría sido,habrías sido,habría sido,habríamos sido,habríais sido,habrían sido
+ser,subjuntivoPluscuamperfecto,hubiera sido,hubieras sido,hubiera sido,hubiéramos sido,hubierais sido,hubieran sido
+estar,presente,estoy,estás,está,estamos,estáis,están
+estar,perfecto,he estado,has estado,ha estado,hemos estado,habéis estado,han estado
+estar,indefinido,estuve,estuviste,estuvo,estuvimos,estuvisteis,estuvieron
+estar,imperfecto,estaba,estabas,estaba,estábamos,estabais,estaban
+estar,futuroProximo,voy a estar,vas a estar,va a estar,vamos a estar,vais a estar,van a estar
+estar,futuro,estaré,estarás,estará,estaremos,estaréis,estarán
+estar,condicional,estaría,estarías,estaría,estaríamos,estaríais,estarían
+estar,subjuntivo,esté,estés,esté,estemos,estéis,estén
+estar,subjuntivoImperfecto,estuviera,estuvieras,estuviera,estuviéramos,estuvierais,estuvieran
+estar,participio,estado,,,,,
+estar,pluscuamperfecto,había estado,habías estado,había estado,habíamos estado,habíais estado,habían estado
+estar,subjuntivoPerfecto,haya estado,hayas estado,haya estado,hayamos estado,hayáis estado,hayan estado
+estar,imperativoAfirmativo,está,esté,estemos,estad,estén,
+estar,imperativoNegativo,no estés,no esté,no estemos,no estéis,no estén,
+estar,condicionalCompuesto,habría estado,habrías estado,habría estado,habríamos estado,habríais estado,habrían estado
+estar,subjuntivoPluscuamperfecto,hubiera estado,hubieras estado,hubiera estado,hubiéramos estado,hubierais estado,hubieran estado
+ir,presente,voy,vas,va,vamos,vais,van
+ir,perfecto,he ido,has ido,ha ido,hemos ido,habéis ido,han ido
+ir,indefinido,fui,fuiste,fue,fuimos,fuisteis,fueron
+ir,imperfecto,iba,ibas,iba,íbamos,ibais,iban
+ir,futuroProximo,voy a ir,vas a ir,va a ir,vamos a ir,vais a ir,van a ir
+ir,futuro,iré,irás,irá,iremos,iréis,irán
+ir,condicional,iría,irías,iría,iríamos,iríais,irían
+ir,subjuntivo,vaya,vayas,vaya,vayamos,vayáis,vayan
+ir,subjuntivoImperfecto,fuera,fueras,fuera,fuéramos,fuerais,fueran
+ir,participio,ido,,,,,
+ir,pluscuamperfecto,había ido,habías ido,había ido,habíamos ido,habíais ido,habían ido
+ir,subjuntivoPerfecto,haya ido,hayas ido,haya ido,hayamos ido,hayáis ido,hayan ido
+ir,imperativoAfirmativo,ve,vaya,vayamos,id,vayan,
+ir,imperativoNegativo,no vayas,no vaya,no vayamos,no vayáis,no vayan,
+ir,condicionalCompuesto,habría ido,habrías ido,habría ido,habríamos ido,habríais ido,habrían ido
+ir,subjuntivoPluscuamperfecto,hubiera ido,hubieras ido,hubiera ido,hubiéramos ido,hubierais ido,hubieran ido
+tener,presente,tengo,tienes,tiene,tenemos,tenéis,tienen
+tener,perfecto,he tenido,has tenido,ha tenido,hemos tenido,habéis tenido,han tenido
+tener,indefinido,tuve,tuviste,tuvo,tuvimos,tuvisteis,tuvieron
+tener,imperfecto,tenía,tenías,tenía,teníamos,teníais,tenían
+tener,futuroProximo,voy a tener,vas a tener,va a tener,vamos a tener,vais a tener,van a tener
+tener,futuro,tendré,tendrás,tendrá,tendremos,tendréis,tendrán
+tener,condicional,tendría,tendrías,tendría,tendríamos,tendríais,tendrían
+tener,subjuntivo,tenga,tengas,tenga,tengamos,tengáis,tengan
+tener,subjuntivoImperfecto,tuviera,tuvieras,tuviera,tuviéramos,tuvierais,tuvieran
+tener,participio,tenido,,,,,
+tener,pluscuamperfecto,había tenido,habías tenido,había tenido,habíamos tenido,habíais tenido,habían tenido
+tener,subjuntivoPerfecto,haya tenido,hayas tenido,haya tenido,hayamos tenido,hayáis tenido,hayan tenido
+tener,imperativoAfirmativo,ten,tenga,tengamos,tened,tengan,
+tener,imperativoNegativo,no tengas,no tenga,no tengamos,no tengáis,no tengan,
+tener,condicionalCompuesto,habría tenido,habrías tenido,habría tenido,habríamos tenido,habríais tenido,habrían tenido
+tener,subjuntivoPluscuamperfecto,hubiera tenido,hubieras tenido,hubiera tenido,hubiéramos tenido,hubierais tenido,hubieran tenido
+hacer,presente,hago,haces,hace,hacemos,hacéis,hacen
+hacer,perfecto,he hecho,has hecho,ha hecho,hemos hecho,habéis hecho,han hecho
+hacer,indefinido,hice,hiciste,hizo,hicimos,hicisteis,hicieron
+hacer,imperfecto,hacía,hacías,hacía,hacíamos,hacíais,hacían
+hacer,futuroProximo,voy a hacer,vas a hacer,va a hacer,vamos a hacer,vais a hacer,van a hacer
+hacer,futuro,haré,harás,hará,haremos,haréis,harán
+hacer,condicional,haría,harías,haría,haríamos,haríais,harían
+hacer,subjuntivo,haga,hagas,haga,hagamos,hagáis,hagan
+hacer,subjuntivoImperfecto,hiciera,hicieras,hiciera,hiciéramos,hicierais,hicieran
+hacer,participio,hecho,,,,,
+hacer,pluscuamperfecto,había hecho,habías hecho,había hecho,habíamos hecho,habíais hecho,habían hecho
+hacer,subjuntivoPerfecto,haya hecho,hayas hecho,haya hecho,hayamos hecho,hayáis hecho,hayan hecho
+hacer,imperativoAfirmativo,haz,haga,hagamos,haced,hagan,
+hacer,imperativoNegativo,no hagas,no haga,no hagamos,no hagáis,no hagan,
+hacer,condicionalCompuesto,habría hecho,habrías hecho,habría hecho,habríamos hecho,habríais hecho,habrían hecho
+hacer,subjuntivoPluscuamperfecto,hubiera hecho,hubieras hecho,hubiera hecho,hubiéramos hecho,hubierais hecho,hubieran hecho
+poder,presente,puedo,puedes,puede,podemos,podéis,pueden
+poder,perfecto,he podido,has podido,ha podido,hemos podido,habéis podido,han podido
+poder,indefinido,pude,pudiste,pudo,pudimos,pudisteis,pudieron
+poder,imperfecto,podía,podías,podía,podíamos,podíais,podían
+poder,futuroProximo,voy a poder,vas a poder,va a poder,vamos a poder,vais a poder,van a poder
+poder,futuro,podré,podrás,podrá,podremos,podréis,podrán
+poder,condicional,podría,podrías,podría,podríamos,podríais,podrían
+poder,subjuntivo,pueda,puedas,pueda,podamos,podáis,puedan
+poder,subjuntivoImperfecto,pudiera,pudieras,pudiera,pudiéramos,pudierais,pudieran
+poder,participio,podido,,,,,
+poder,pluscuamperfecto,había podido,habías podido,había podido,habíamos podido,habíais podido,habían podido
+poder,subjuntivoPerfecto,haya podido,hayas podido,haya podido,hayamos podido,hayáis podido,hayan podido
+poder,imperativoNegativo,no puedas,no pueda,no podamos,no podáis,no puedan,
+poder,condicionalCompuesto,habría podido,habrías podido,habría podido,habríamos podido,habríais podido,habrían podido
+poder,subjuntivoPluscuamperfecto,hubiera podido,hubieras podido,hubiera podido,hubiéramos podido,hubierais podido,hubieran podido
+querer,presente,quiero,quieres,quiere,queremos,queréis,quieren
+querer,perfecto,he querido,has querido,ha querido,hemos querido,habéis querido,han querido
+querer,indefinido,quise,quisiste,quiso,quisimos,quisisteis,quisieron
+querer,imperfecto,quería,querías,quería,queríamos,queríais,querían
+querer,futuroProximo,voy a querer,vas a querer,va a querer,vamos a querer,vais a querer,van a querer
+querer,futuro,querré,querrás,querrá,querremos,querréis,querrán
+querer,condicional,querría,querrías,querría,querríamos,querríais,querrían
+querer,subjuntivo,quiera,quieras,quiera,queramos,queráis,quieran
+querer,subjuntivoImperfecto,quisiera,quisieras,quisiera,quisiéramos,quisierais,quisieran
+querer,participio,querido,,,,,
+querer,pluscuamperfecto,había querido,habías querido,había querido,habíamos querido,habíais querido,habían querido
+querer,subjuntivoPerfecto,haya querido,hayas querido,haya querido,hayamos querido,hayáis querido,hayan querido
+querer,imperativoAfirmativo,quiere,quiera,queramos,quered,quieran,
+querer,imperativoNegativo,no quieras,no quiera,no queramos,no queráis,no quieran,
+querer,condicionalCompuesto,habría querido,habrías querido,habría querido,habríamos querido,habríais querido,habrían querido
+querer,subjuntivoPluscuamperfecto,hubiera querido,hubieras querido,hubiera querido,hubiéramos querido,hubierais querido,hubieran querido
+venir,presente,vengo,vienes,viene,venimos,venís,vienen
+venir,perfecto,he venido,has venido,ha venido,hemos venido,habéis venido,han venido
+venir,indefinido,vine,viniste,vino,vinimos,vinisteis,vinieron
+venir,imperfecto,venía,venías,venía,veníamos,veníais,venían
+venir,futuroProximo,voy a venir,vas a venir,va a venir,vamos a venir,vais a venir,van a venir
+venir,futuro,vendré,vendrás,vendrá,vendremos,vendréis,vendrán
+venir,condicional,vendría,vendrías,vendría,vendríamos,vendríais,vendrían
+venir,subjuntivo,venga,vengas,venga,vengamos,vengáis,vengan
+venir,subjuntivoImperfecto,viniera,vinieras,viniera,viniéramos,vinierais,vinieran
+venir,participio,venido,,,,,
+venir,pluscuamperfecto,había venido,habías venido,había venido,habíamos venido,habíais venido,habían venido
+venir,subjuntivoPerfecto,haya venido,hayas venido,haya venido,hayamos venido,hayáis venido,hayan venido
+venir,imperativoAfirmativo,ven,venga,vengamos,venid,vengan,
+venir,imperativoNegativo,no vengas,no venga,no vengamos,no vengáis,no vengan,
+venir,condicionalCompuesto,habría venido,habrías venido,habría venido,habríamos venido,habríais venido,habrían venido
+venir,subjuntivoPluscuamperfecto,hubiera venido,hubieras venido,hubiera venido,hubiéramos venido,hubierais venido,hubieran venido
+decir,presente,digo,dices,dice,decimos,decís,dicen
+decir,perfecto,he dicho,has dicho,ha dicho,hemos dicho,habéis dicho,han dicho
+decir,indefinido,dije,dijiste,dijo,dijimos,dijisteis,dijeron
+decir,imperfecto,decía,decías,decía,decíamos,decíais,decían
+decir,futuroProximo,voy a decir,vas a decir,va a decir,vamos a decir,vais a decir,van a decir
+decir,futuro,diré,dirás,dirá,diremos,diréis,dirán
+decir,condicional,diría,dirías,diría,diríamos,diríais,dirían
+decir,subjuntivo,diga,digas,diga,digamos,digáis,digan
+decir,subjuntivoImperfecto,dijera,dijeras,dijera,dijéramos,dijerais,dijeran
+decir,participio,dicho,,,,,
+decir,pluscuamperfecto,había dicho,habías dicho,había dicho,habíamos dicho,habíais dicho,habían dicho
+decir,subjuntivoPerfecto,haya dicho,hayas dicho,haya dicho,hayamos dicho,hayáis dicho,hayan dicho
+decir,imperativoAfirmativo,di,diga,digamos,decid,digan,
+decir,imperativoNegativo,no digas,no diga,no digamos,no digáis,no digan,
+decir,condicionalCompuesto,habría dicho,habrías dicho,habría dicho,habríamos dicho,habríais dicho,habrían dicho
+decir,subjuntivoPluscuamperfecto,hubiera dicho,hubieras dicho,hubiera dicho,hubiéramos dicho,hubierais dicho,hubieran dicho
+poner,presente,pongo,pones,pone,ponemos,ponéis,ponen
+poner,perfecto,he puesto,has puesto,ha puesto,hemos puesto,habéis puesto,han puesto
+poner,indefinido,puse,pusiste,puso,pusimos,pusisteis,pusieron
+poner,imperfecto,ponía,ponías,ponía,poníamos,poníais,ponían
+poner,futuroProximo,voy a poner,vas a poner,va a poner,vamos a poner,vais a poner,van a poner
+poner,futuro,pondré,pondrás,pondrá,pondremos,pondréis,pondrán
+poner,condicional,pondría,pondrías,pondría,pondríamos,pondríais,pondrían
+poner,subjuntivo,ponga,pongas,ponga,pongamos,pongáis,pongan
+poner,subjuntivoImperfecto,pusiera,pusieras,pusiera,pusiéramos,pusierais,pusieran
+poner,participio,puesto,,,,,
+poner,pluscuamperfecto,había puesto,habías puesto,había puesto,habíamos puesto,habíais puesto,habían puesto
+poner,subjuntivoPerfecto,haya puesto,hayas puesto,haya puesto,hayamos puesto,hayáis puesto,hayan puesto
+poner,imperativoAfirmativo,pon,ponga,pongamos,poned,pongan,
+poner,imperativoNegativo,no pongas,no ponga,no pongamos,no pongáis,no pongan,
+poner,condicionalCompuesto,habría puesto,habrías puesto,habría puesto,habríamos puesto,habríais puesto,habrían puesto
+poner,subjuntivoPluscuamperfecto,hubiera puesto,hubieras puesto,hubiera puesto,hubiéramos puesto,hubierais puesto,hubieran puesto
+salir,presente,salgo,sales,sale,salimos,salís,salen
+salir,perfecto,he salido,has salido,ha salido,hemos salido,habéis salido,han salido
+salir,indefinido,salí,saliste,salió,salimos,salisteis,salieron
+salir,imperfecto,salía,salías,salía,salíamos,salíais,salían
+salir,futuroProximo,voy a salir,vas a salir,va a salir,vamos a salir,vais a salir,van a salir
+salir,futuro,saldré,saldrás,saldrá,saldremos,saldréis,saldrán
+salir,condicional,saldría,saldrías,saldría,saldríamos,saldríais,saldrían
+salir,subjuntivo,salga,salgas,salga,salgamos,salgáis,salgan
+salir,subjuntivoImperfecto,saliera,salieras,saliera,saliéramos,salierais,salieran
+salir,participio,salido,,,,,
+salir,pluscuamperfecto,había salido,habías salido,había salido,habíamos salido,habíais salido,habían salido
+salir,subjuntivoPerfecto,haya salido,hayas salido,haya salido,hayamos salido,hayáis salido,hayan salido
+salir,imperativoAfirmativo,sal,salga,salgamos,salid,salgan,
+salir,imperativoNegativo,no salgas,no salga,no salgamos,no salgáis,no salgan,
+salir,condicionalCompuesto,habría salido,habrías salido,habría salido,habríamos salido,habríais salido,habrían salido
+salir,subjuntivoPluscuamperfecto,hubiera salido,hubieras salido,hubiera salido,hubiéramos salido,hubierais salido,hubieran salido
+saber,presente,sé,sabes,sabe,sabemos,sabéis,saben
+saber,perfecto,he sabido,has sabido,ha sabido,hemos sabido,habéis sabido,han sabido
+saber,indefinido,supe,supiste,supo,supimos,supisteis,supieron
+saber,imperfecto,sabía,sabías,sabía,sabíamos,sabíais,sabían
+saber,futuroProximo,voy a saber,vas a saber,va a saber,vamos a saber,vais a saber,van a saber
+saber,futuro,sabré,sabrás,sabrá,sabremos,sabréis,sabrán
+saber,condicional,sabría,sabrías,sabría,sabríamos,sabríais,sabrían
+saber,subjuntivo,sepa,sepas,sepa,sepamos,sepáis,sepan
+saber,subjuntivoImperfecto,supiera,supieras,supiera,supiéramos,supierais,supieran
+saber,participio,sabido,,,,,
+saber,pluscuamperfecto,había sabido,habías sabido,había sabido,habíamos sabido,habíais sabido,habían sabido
+saber,subjuntivoPerfecto,haya sabido,hayas sabido,haya sabido,hayamos sabido,hayáis sabido,hayan sabido
+saber,imperativoAfirmativo,sabe,sepa,sepamos,sabed,sepan,
+saber,imperativoNegativo,no sepas,no sepa,no sepamos,no sepáis,no sepan,
+saber,condicionalCompuesto,habría sabido,habrías sabido,habría sabido,habríamos sabido,habríais sabido,habrían sabido
+saber,subjuntivoPluscuamperfecto,hubiera sabido,hubieras sabido,hubiera sabido,hubiéramos sabido,hubierais sabido,hubieran sabido
+dar,presente,doy,das,da,damos,dais,dan
+dar,perfecto,he dado,has dado,ha dado,hemos dado,habéis dado,han dado
+dar,indefinido,di,diste,dio,dimos,disteis,dieron
+dar,imperfecto,daba,dabas,daba,dábamos,dabais,daban
+dar,futuroProximo,voy a dar,vas a dar,va a dar,vamos a dar,vais a dar,van a dar
+dar,futuro,daré,darás,dará,daremos,daréis,darán
+dar,condicional,daría,darías,daría,daríamos,daríais,darían
+dar,subjuntivo,dé,des,dé,demos,deis,den
+dar,subjuntivoImperfecto,diera,dieras,diera,diéramos,dierais,dieran
+dar,participio,dado,,,,,
+dar,pluscuamperfecto,había dado,habías dado,había dado,habíamos dado,habíais dado,habían dado
+dar,subjuntivoPerfecto,haya dado,hayas dado,haya dado,hayamos dado,hayáis dado,hayan dado
+dar,imperativoAfirmativo,da,dé,demos,dad,den,
+dar,imperativoNegativo,no des,no dé,no demos,no deis,no den,
+dar,condicionalCompuesto,habría dado,habrías dado,habría dado,habríamos dado,habríais dado,habrían dado
+dar,subjuntivoPluscuamperfecto,hubiera dado,hubieras dado,hubiera dado,hubiéramos dado,hubierais dado,hubieran dado
+ver,presente,veo,ves,ve,vemos,veis,ven
+ver,perfecto,he visto,has visto,ha visto,hemos visto,habéis visto,han visto
+ver,indefinido,vi,viste,vio,vimos,visteis,vieron
+ver,imperfecto,veía,veías,veía,veíamos,veíais,veían
+ver,futuroProximo,voy a ver,vas a ver,va a ver,vamos a ver,vais a ver,van a ver
+ver,futuro,veré,verás,verá,veremos,veréis,verán
+ver,condicional,vería,verías,vería,veríamos,veríais,verían
+ver,subjuntivo,vea,veas,vea,veamos,veáis,vean
+ver,subjuntivoImperfecto,viera,vieras,viera,viéramos,vierais,vieran
+ver,participio,visto,,,,,
+ver,pluscuamperfecto,había visto,habías visto,había visto,habíamos visto,habíais visto,habían visto
+ver,subjuntivoPerfecto,haya visto,hayas visto,haya visto,hayamos visto,hayáis visto,hayan visto
+ver,imperativoAfirmativo,ve,vea,veamos,ved,vean,
+ver,imperativoNegativo,no veas,no vea,no veamos,no veáis,no vean,
+ver,condicionalCompuesto,habría visto,habrías visto,habría visto,habríamos visto,habríais visto,habrían visto
+ver,subjuntivoPluscuamperfecto,hubiera visto,hubieras visto,hubiera visto,hubiéramos visto,hubierais visto,hubieran visto

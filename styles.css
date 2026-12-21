@@ -102,3 +102,14 @@ nav{grid-template-columns:repeat(5,minmax(0,1fr))}nav button{font-size:12px;padd
 .verb-table .conjtable-row{grid-template-columns:minmax(105px,1fr) minmax(120px,1.3fr) 42px;min-height:48px}
 .verb-table .conj-form{font-size:17px;font-weight:750;color:#20221f}
 @media(max-width:600px){.verb-table .conjtable-row{grid-template-columns:minmax(100px,.95fr) minmax(115px,1.2fr) 36px;gap:7px}.verb-table .conj-form{font-size:15px}}
+/* v6: generated navigation, level badges, review checkboxes */
+nav{grid-template-columns:repeat(auto-fit,minmax(96px,1fr))}
+@media(max-width:600px){nav{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.levelbadge{display:inline-block;font-size:10px;font-weight:700;letter-spacing:.5px;color:#555;background:#eee;border-radius:20px;padding:3px 8px;vertical-align:middle}
+.inlinecheck{flex:0 1 auto;font-size:13px;color:#444}
+.inlinecheck span{display:flex;align-items:center;gap:6px}
+.grammarbox ul{padding-left:20px;line-height:1.6}
+.grammarbox h4{margin:14px 0 6px}
+.sentence-answer-result .muted{display:block;margin-top:6px}
+.verbpicker{display:flex;flex-wrap:wrap;gap:6px}
+[hidden]{display:none!important}

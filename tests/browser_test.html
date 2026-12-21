@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Browser tests</title></head>
+<body>
+<pre id="log">running…</pre>
+<iframe id="app" style="width:420px;height:800px"></iframe>
+<script>
+/*
+ * End-to-end tests: loads ../index.html in an iframe and drives it like a user.
+ * Run with: python3 tests/run_browser_tests.py   (or open this file through a local web server).
+ */
+const results = [];
+let w, d;
+const sleep = ms => new Promise(r => setTimeout(r, ms));
+function check(name, cond, detail) { results.push({ name, ok: !!cond, detail: cond ? "" : String(detail ?? "") }); }
+const q = s => d.querySelector(s);
+const qa = s => Array.from(d.querySelectorAll(s));
+function setValue(sel, value, ev) { const el = q(sel); el.value = value; el.dispatchEvent(new w.Event(ev || "change", { bubbles: true })); }
+function typeAndClick(inputSel, text, buttonSel) { q(inputSel).value = text; q(buttonSel).click(); }
+const ev = expr => w.eval(expr);   // read the app's top-level variables
+
+async function loadApp(oldData) {
+  localStorage.clear();
+  if (oldData) localStorage.setItem("spanish-trainer-v3", JSON.stringify(oldData));
+  const frame = document.getElementById("app");
+  await new Promise(res => { frame.onload = res; frame.src = "../index.html?" + Date.now(); });
+  w = frame.contentWindow; d = frame.contentDocument;
+  w.__errors = [];
+  w.addEventListener("error", e => w.__errors.push(e.message));
+  w.prompt = () => "Profilo test";
+  if (w.speechSynthesis) w.speechSynthesis.speak = () => {};
+}
+
+async function run() {
+  // ---- 1. start-up and migration of data saved by the previous version
+  await loadApp({ "Utente 1": {
+    done: { v0001: true }, wrong: ["v0001"], skipped: [], saved: ["v0002"],
+    conjWrong: [{ verb: "ser", tense: "presente", person: 0, answer: "soy" }, { verb: "ser", tense: "presente", person: 0, answer: "soy" }],
+    sentenceWrong: [0, 4, 4], prepWrong: [2] } });
+  check("app defines DATA", ev("typeof DATA") === "object");
+  check("six pages in the menu", qa("#nav button").length === 6, qa("#nav button").map(b => b.textContent));
+  check("vocab page visible first", !q("#page-learn").hidden);
+  const p = ev("profileData()");
+  check("migrated sentence ids", JSON.stringify(p.sentenceWrong) === '["s001","s005"]', JSON.stringify(p.sentenceWrong));
+  check("migrated preposition ids", JSON.stringify(p.prepWrong) === '["vp03"]', JSON.stringify(p.prepWrong));
+  check("deduplicated conjugation mistakes", p.conjWrong.length === 1, p.conjWrong.length);
+  check("kept wrong + saved words", p.wrong[0] === "v0001" && p.saved[0] === "v0002");
+  check("level selector has B1", qa("#level option").map(o => o.value).join() === "all,A1-A2,B1", qa("#level option").map(o => o.value));
+
+  // ---- 2. vocabulary
+  check("card rendered", q("#card .prompt"), q("#card").innerHTML.slice(0, 200));
+  setValue("#level", "B1");
+  check("B1 filter: 12 words", q("#count").textContent.startsWith("12 parole"), q("#count").textContent);
+  let v = ev("vocabList()")[ev("vocab.index")];
+  typeAndClick("#answer", ev(`acceptedFor(DATA.vocab.find(x => x.id === "${v.id}"), "it-es")`)[0], "#check");
+  check("correct answer accepted", q("#card").className.includes("is-correct"), q("#card").className);
+  q("#nextFromSolution").click();
+  v = ev("vocabList()")[ev("vocab.index")];
+  typeAndClick("#answer", "zzz", "#check");
+  check("wrong answer marked", q("#card").className.includes("is-wrong") && ev("profileData().wrong").includes(v.id));
+  q("#nextFromSolution").click();
+  v = ev("vocabList()")[ev("vocab.index")];
+  q("#nextBottom").click();
+  check("unanswered word goes to skipped", ev("profileData().skipped").includes(v.id));
+  setValue("#mode", "skipped");
+  check("skipped review shows it", q("#count").textContent.startsWith("1 parole"), q("#count").textContent);
+  typeAndClick("#answer", ev(`acceptedFor(DATA.vocab.find(x => x.id === "${v.id}"), "it-es")`)[0], "#check");
+  check("solved skipped word stays visible until next", q("#card .prompt") && q("#card").className.includes("is-correct"));
+  q("#nextFromSolution").click();
+  check("then the skipped list is empty", q("#card .empty"), q("#count").textContent);
+  setValue("#mode", "all");
+  setValue("#level", "all");
+  check("all levels: 1989 words", q("#count").textContent.startsWith("1989 parole"), q("#count").textContent);
+  check("conjunction filter hidden for other groups", w.getComputedStyle(q("#conjFilter").closest("label")).display === "none");
+  setValue("#group", "Konjunktionen");
+  check("conjunction type filter visible", w.getComputedStyle(q("#conjFilter").closest("label")).display !== "none");
+  setValue("#conjFilter", "finali");
+  check("finali: para que, a fin de que", q("#count").textContent.startsWith("2 parole"), q("#count").textContent);
+  setValue("#group", "all");
+  setValue("#search", "hermana", "input");
+  check("search", q("#count").textContent.startsWith("1 parole") && q("#card .prompt").textContent.includes("sorella"), q("#count").textContent);
+  setValue("#search", "", "input");
+  // answer rules
+  const acc = (id, dir) => ev(`acceptedFor(DATA.vocab.find(x => x.id === "${id}"), "${dir}")`);
+  check("'voi / loro' accepts both", ["voi", "loro"].every(a => acc("v1298", "es-it").includes(a)), acc("v1298", "es-it"));
+  check("article optional: 'hombre'", acc("v0001", "it-es").includes("hombre") && acc("v0001", "es-it").includes("uomo"), acc("v0001", "es-it"));
+  check("'imparare' not cut to 'mparare'", JSON.stringify(acc("v1702", "es-it")) === '["imparare"]', acc("v1702", "es-it"));
+  check("ellipsis optional: 'más que'", ev(`matches("más ... que", ["más … que"]) && matches("mas que", ["más … que"])`));
+  check("empty answer is never correct", !ev(`matches("", [""])`));
+  q("#switchDirection").click();
+  check("direction switch", q(".directionbar span").textContent.startsWith("ESPAÑOL"));
+  q("#switchDirection").click();
+  q("#bookmark").click();
+  check("bookmark", q("#bookmark").classList.contains("active"));
+
+  // ---- 3. sentences
+  q("#nav-sentences").click();
+  check("sentences page", !q("#page-sentences").hidden && q(".sentence"));
+  const s0 = ev("sentencePool()[0]");
+  typeAndClick("#sentenceAnswer", s0.es[0].toUpperCase().replace(/[.¿?]/g, ""), "#checkSentence");
+  check("sentence: correct (case/punctuation ignored)", q(".sentence-answer-result.is-correct"), q("#sentenceResult").innerHTML);
+  check("migrated wrong s001 removed after correct answer", !ev("profileData().sentenceWrong").includes("s001"));
+  q("#page-sentences [data-tense=subjuntivo]").click();
+  check("tense filter", ev("sentencePool()").every(s => s.tenses.includes("subjuntivo")) && ev("sentencePool()").length > 5, ev("sentencePool()").length);
+  q("#page-sentences [data-tense=all]").click();
+  setValue("#level", "B1");
+  q("#switchSentence").click();  // now es -> it
+  const b1 = ev("sentencePool()").find(s => s.id === "s052");
+  while (ev("sentencePool()[sent.index % sentencePool().length]").id !== "s052") q("#nextSentence").click();
+  typeAndClick("#sentenceAnswer", b1.it[1], "#checkSentence");
+  check("sentence alternative accepted", q(".sentence-answer-result.is-correct"), q("#sentenceResult").innerHTML);
+  typeAndClick("#sentenceAnswer", "boh", "#checkSentence");
+  check("wrong sentence stored", ev("profileData().sentenceWrong").includes("s052"));
+  q("#onlyWrongSentences").click();
+  check("only wrong sentences", ev("sentencePool()").every(s => ev("profileData().sentenceWrong").includes(s.id)));
+  q("#onlyWrongSentences").click();
+  q("#switchSentence").click();
+  setValue("#level", "all");
+
+  // ---- 4. verbs
+  q("#nav-verbs").click();
+  check("26 verbs listed", qa("[data-verb]").length === 26, qa("[data-verb]").length);
+  check("review button shows 1 mistake", q("#reviewConj").textContent.includes("(1)"), q("#reviewConj").textContent);
+  q("[data-verb=buscar]").click();
+  typeAndClick("#conjAnswer", ev("verbsPage.quiz.questions[0].answer"), "#submitConj");
+  const wrongQ = ev("verbsPage.quiz.questions[1]");
+  typeAndClick("#conjAnswer", "xx", "#submitConj");
+  check("quiz result + table", qa(".quiz-answer-row").length === 2 && q(".verb-table"), q("#page-verbs").innerHTML.slice(0, 200));
+  check("wrong form stored", ev("profileData().conjWrong").some(x => x.verb === "buscar" && x.tense === wrongQ.tense));
+  q("#backVerbs").click();
+  q("#page-verbs [data-tense=imperativoNegativo]").click();
+  q("[data-verb=ser]").click();
+  check("tense filter respected", ev("verbsPage.quiz.questions").every(x => x.tense === "imperativoNegativo"));
+  q("#nav-verbs").click();
+  q("#page-verbs [data-tense=all]").click();
+  q("#reviewConj").click();
+  const n = ev("verbsPage.quiz.questions.length");
+  for (let i = 0; i < n; i++) typeAndClick("#conjAnswer", ev("verbsPage.quiz.questions[verbsPage.quiz.step].answer"), "#submitConj");
+  check("review clears mistakes", ev("profileData().conjWrong").length === 0, JSON.stringify(ev("profileData().conjWrong")));
+
+  // ---- 5. grammar
+  q("#nav-grammar").click();
+  check("5 grammar topics", qa("#page-grammar .grammarbox").length === 5, qa("#page-grammar .grammarbox").length);
+  check("verb table widget", qa("#page-grammar [data-widget=verb-tables] > details").length === 26);
+  const ce = q("#page-grammar [data-widget=contraction-exercise]");
+  const c = ev("DATA.contractions").find(x => ce.textContent.includes(x.gap));
+  ce.querySelector("input").value = c.answer; ce.querySelector('[data-act="check"]').click();
+  check("contraction exercise", ce.querySelector(".quizresult").textContent.startsWith("✓"), ce.querySelector(".quizresult").textContent);
+  setValue("#level", "B1");
+  check("B1 grammar: por/para only", qa("#page-grammar .grammarbox").length === 1 && q("#page-grammar h3").textContent.includes("Por o para"));
+  setValue("#level", "all");
+
+  // ---- 6. prepositions
+  q("#nav-preps").click();
+  const vp = ev("prepPool()[0]");
+  check("Italian prompt, Spanish answer", q("#page-preps .sentence").textContent === vp.exampleIt[0]);
+  typeAndClick("#verbPrepAnswer", vp.exampleEs[0], "#checkVerbPrep");
+  check("verb+prep correct", q("#verbPrepResult").textContent.startsWith("✓"), q("#verbPrepResult").textContent);
+  typeAndClick("#verbPrepAnswer", "nada", "#checkVerbPrep");
+  check("verb+prep wrong stored", ev("profileData().prepWrong").includes(vp.id));
+  q("#topNext").click();
+  check("→ advances", ev("preps.index") === 1);
+
+  // ---- 7. saved words
+  q("#nav-saved").click();
+  check("saved list (migrated + bookmarked)", qa(".savedrow").length === 2, qa(".savedrow").length);
+  q("#trainSaved").click();
+  check("saved training on vocab page", !q("#page-learn").hidden && q("#count").textContent.startsWith("2 parole"), q("#count").textContent);
+  q("#nav-learn").click();
+  check("menu ends saved training", q("#count").textContent.startsWith("1989"), q("#count").textContent);
+
+  // ---- 8. profiles and persistence
+  q("#addProfile").click();
+  check("new profile is empty", ev("state.profile") === "Profilo test" && ev("profileData().saved").length === 0);
+  const stored = JSON.parse(localStorage.getItem("spanish-trainer-v3"));
+  check("both profiles persisted", stored["Utente 1"] && stored["Profilo test"], Object.keys(stored || {}));
+  await loadApp(null);  // first start ever: empty storage
+  check("fresh start creates 'Utente 1'", ev("state.profile") === "Utente 1" && ev("Object.keys(db)").length === 1);
+
+  // ---- 9. every page renders and the → button works on each
+  for (const b of qa("#nav button")) { b.click(); q("#topNext").click(); }
+  qa("[data-say]").slice(0, 3).forEach(b => b.click());
+  check("no runtime errors", w.__errors.length === 0, w.__errors.join(" | "));
+}
+
+run().catch(e => check("test run crashed", false, e.stack || e)).finally(async () => {
+  const failed = results.filter(r => !r.ok);
+  document.getElementById("log").textContent = results.map(r => (r.ok ? "ok   " : "FAIL ") + r.name + (r.detail ? "  → " + r.detail : "")).join("\n");
+  document.title = failed.length ? "FAILED" : "PASSED";
+  try {
+    await fetch("/__results", { method: "POST", body: JSON.stringify(results) });
+    window.close();  // only allowed in the runner's browser profile; lets Firefox exit by itself
+  } catch (e) { /* opened without the runner */ }
+});
+</script>
+</body></html>
