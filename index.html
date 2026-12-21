@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#111111"><meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Español">
+<link rel="apple-touch-icon" href="icon-180.png"><link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+<title>Español · Allenatore di vocaboli</title><link rel="manifest" href="manifest.webmanifest"><link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header><div class="brand"><img src="icon-180.png" alt="" class="appicon"><div><div class="eyebrow">ESPAÑOL · ITALIANO · TEDESCO</div><h1>Allenatore di vocaboli</h1></div></div><button id="topNext" class="topnext" aria-label="Prossima parola">→</button></header>
+<main>
+<section class="profilebar"><label>Profilo<select id="profile"></select></label><button id="addProfile" class="small">+ Profilo</button></section>
+<nav><button id="navLearn" class="navactive">Vocaboli</button><button id="navSentences">Frasi</button><button id="navConj">Verbi</button><button id="navGrammar">Grammatica</button><button id="navPreps">Preposizioni</button><button id="navSaved">Salvati</button></nav>
+<section id="learnPage"><div class="filters"><label>Categoria<select id="group"></select></label><label>Tema<select id="theme"></select></label><label>Ripasso<select id="mode"><option value="all">Tutte le parole</option><option value="wrong">Risposte errate</option><option value="skipped">Parole saltate</option></select></label><label hidden>Tipo di congiunzione<select id="conjFilter"><option value="all">Tutte</option><option value="coordinanti">Coordinanti</option><option value="subordinanti">Subordinanti</option><option value="causali">Causali</option><option value="temporali">Temporali</option><option value="condizionali">Condizionali</option><option value="concessive">Concessive</option></select></label><label class="searchlabel">Cerca<input id="search" placeholder="Cerca una parola…"></label></div><div id="count" class="count"></div><article id="card"></article></section>
+<section id="sentencesPage" hidden><div id="sentenceContent"></div></section>
+<section id="conjPage" hidden><div id="conjContent"></div></section>
+<section id="grammarPage" hidden><div id="grammarContent"></div></section>
+<section id="prepsPage" hidden><div id="prepsContent"></div></section>\n<section id="savedPage" hidden><div id="savedContent"></div></section>
+</main><footer>Progressi salvati su questo dispositivo e separati per profilo. Nessun limite giornaliero.</footer>
+<script src="data.js"></script><script src="conjugations.js"></script><script src="app.js"></script>
+<script>if("serviceWorker" in navigator && location.protocol!=="file:"){navigator.serviceWorker.register("./service-worker.js").catch(()=>{});}</script></body></html>
