@@ -5,7 +5,7 @@ const preps = { index: 0, onlyWrong: false };
 
 function prepPool() {
   const wrong = profileData().prepWrong;
-  return DATA.verbPreps.filter(x => inLevel(x) && (!preps.onlyWrong || wrong.includes(x.id)));
+  return ordered(DATA.verbPreps).filter(x => inLevel(x) && (!preps.onlyWrong || wrong.includes(x.id)));
 }
 
 function renderPreps(section) {
@@ -43,6 +43,6 @@ function renderPreps(section) {
 registerPage({
   id: "preps",
   label: "Preposizioni",
-  render: renderPreps,
+  render: (section, opts) => { if (opts.orderChanged) preps.index = 0; renderPreps(section); },
   next: () => { preps.index++; renderPreps(document.getElementById("page-preps")); },
 });

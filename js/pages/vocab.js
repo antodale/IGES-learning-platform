@@ -55,8 +55,9 @@ function vocabList() {
   if (vocab.savedTraining && vocab.savedOrder.length) {
     const order = new Map(vocab.savedOrder.map((id, i) => [id, i]));
     result.sort((a, b) => (order.has(a.id) ? order.get(a.id) : 1e9) - (order.has(b.id) ? order.get(b.id) : 1e9));
+    return result;
   }
-  return result;
+  return ordered(result);
 }
 
 function resetCard() {
@@ -221,7 +222,7 @@ registerPage({
   render: (section, opts) => {
     // Opening the page from the menu ends a saved-words session; a level/profile refresh does not.
     if (opts.navigated && !opts.keepSavedTraining) vocab.savedTraining = false;
-    if (opts.profileChanged) resetCard();
+    if (opts.profileChanged || opts.orderChanged) resetCard();
     renderVocab();
   },
   next: nextWord,

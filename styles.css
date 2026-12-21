@@ -113,3 +113,7 @@ nav{grid-template-columns:repeat(auto-fit,minmax(96px,1fr))}
 .sentence-answer-result .muted{display:block;margin-top:6px}
 .verbpicker{display:flex;flex-wrap:wrap;gap:6px}
 [hidden]{display:none!important}
+.verbsearch{margin-top:14px}
+.verbgroup h3{font-size:15px}
+.profilebar{flex-wrap:wrap}
+.profilebar label{min-width:120px}

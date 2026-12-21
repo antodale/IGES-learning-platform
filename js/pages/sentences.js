@@ -5,7 +5,7 @@ const sent = { index: 0, tenseFilters: [], onlyWrong: false };
 
 function sentencePool() {
   const wrong = profileData().sentenceWrong;
-  return DATA.sentences.filter(s => inLevel(s) &&
+  return ordered(DATA.sentences).filter(s => inLevel(s) &&
     (!sent.tenseFilters.length || s.tenses.some(t => sent.tenseFilters.includes(t))) &&
     (!sent.onlyWrong || wrong.includes(s.id)));
 }
@@ -67,6 +67,6 @@ function renderSentences(section) {
 registerPage({
   id: "sentences",
   label: "Frasi",
-  render: renderSentences,
+  render: (section, opts) => { if (opts.orderChanged) sent.index = 0; renderSentences(section); },
   next: () => { sent.index++; renderSentences(document.getElementById("page-sentences")); },
 });

@@ -10,7 +10,7 @@ source/                 ← EDIT THESE
   verb_preps.csv        verb + preposition constructions
   contractions.csv      al/del exercise
   conjugations.csv      full conjugation tables (irregular verbs + hablar/comer/vivir)
-  regular_verbs.csv     regular verbs: tables are generated
+  verbs.csv             verbs whose tables are generated from rules (300+)
   grammar.md            grammar page
 build.py                source/ → data/content.js (+ refreshes service-worker.js)
 data/content.js         GENERATED, do not edit
@@ -59,13 +59,33 @@ To add a new level, create `source/vocab/b2.csv` with the same header. Nothing e
 `subjuntivoPluscuamperfecto`, `imperativoAfirmativo`, `imperativoNegativo`). Alternative accepted
 translations are separated by ` | `, and the first one is shown as the solution.
 
-**Verbs**: add a regular verb to `regular_verbs.csv` and its 15 tenses are generated, including the
--car/-gar/-zar spelling changes (busqué, llegue, organice). The generator refuses verbs it can't
-conjugate safely: irregular, stem-changing, -cer/-cir/-ger/-gir/-uir, vowel stems, reflexive. Some
-regular verbs look like stem-changers (presentar, entregar), and -iar/-uar verbs can be either
-(cambio vs envío). For those, set `checked` to `yes` once you've verified the verb. Any other verb
-needs a full table in `conjugations.csv`: one row per tense, 6 forms (5 for imperatives,
-1 for `participio`).
+**Verbs** (`verbs.csv`: `verb,pattern,participle,compound_of,checked`). Every tense is generated from
+rules, so one row is enough:
+
+| pattern | for | example |
+|---|---|---|
+| *(empty)* | regular verbs; spelling changes are automatic | busqué, llegue, organice, cojo, sigo, venzo |
+| `e-ie` | stem change e→ie (-ir verbs also e→i) | pienso; siento, sintió, sintamos |
+| `o-ue` | o→ue (-ir verbs also o→u) | vuelvo; duermo, durmió |
+| `u-ue` | jugar | juego, jugué |
+| `e-i` | -ir verbs e→i | pido, pidió, pidamos |
+| `i-í`, `u-ú` | stressed -iar/-uar | envío, continúo |
+| `zco` | vowel + -cer/-cir | conozco, conozca |
+| `ducir` | -ducir | traduzco, traduje |
+| `uir` | -uir | construyo, construyó |
+| `eer` | -eer | leyó, leído |
+
+- `participle`: an irregular participle (escrito, abierto, vuelto, muerto, roto). It's required for
+  verbs ending in -abrir, -cubrir, -escribir, -volver, -solver, -morir and -romper.
+- `compound_of`: `tener`, `poner`, `venir`, `hacer` or `traer`. The prefix is added to every form of the
+  base verb (obtener → obtengo, obtuve, obtén, he obtenido).
+- `checked`: `yes` confirms a verb that only *looks* irregular: presentar, entregar (stem-change lookalikes)
+  and cambiar, estudiar (-iar without a stressed i).
+
+The build refuses verbs it can't conjugate safely: truly irregular ones, a missing pattern on a known
+stem-changer, a missing participle, and so on. It tells you what to do instead. Truly irregular verbs
+(ser, ir, tener, traer, …) need a full table in `conjugations.csv`: one row per tense, 6 forms
+(5 for imperatives, 1 for `participio`). `tests/test_build.py` checks every pattern against reference forms.
 
 **Grammar** (`grammar.md`): `## Title [B1]` starts a box. The syntax is listed at the top of the file.
 
@@ -73,7 +93,9 @@ needs a full table in `conjugations.csv`: one row per tense, 6 forms (5 for impe
 
 - The scripts are plain `<script>` files, not ES modules, so the app also works from `file://`.
   They share one global scope, like modules joined with `from x import *`. Load order is set in `index.html`.
-- `DATA` (from `data/content.js`) holds all content. `state` (core.js) holds the profile, level and
+- `DATA` (from `data/content.js`) holds all content. `ordered(list)` in core.js gives the random or
+  fixed order chosen in the top bar. Each item gets a random rank per session, so "next" stays predictable.
+- `state` (core.js) holds the profile, level and
   direction. Each page keeps its own small state object (`vocab`, `sent`, `verbsPage`, `preps`).
 - Rendering builds an HTML string and assigns it to `element.innerHTML`, then attaches click
   handlers (callbacks). Always pass data through `esc()` when putting it into HTML.

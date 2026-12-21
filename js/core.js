@@ -72,6 +72,28 @@ function matches(input, answers) {
 function inLevel(item) {
   return state.level === "all" || item.level === state.level;
 }
+/*
+ * Random order: every item gets a random rank the first time it is seen. The order therefore stays the
+ * same while you work (so "next" is predictable), changes at every start of the app, and can be
+ * re-shuffled with reshuffle().
+ */
+const RANKS = new Map();
+function rankOf(id) {
+  if (!RANKS.has(id)) RANKS.set(id, Math.random());
+  return RANKS.get(id);
+}
+function reshuffle() {
+  RANKS.clear();
+}
+/** The list in random order (if chosen in the top bar), else unchanged. Items need an id. */
+function ordered(list) {
+  if (state.order !== "random") return list;
+  return list.slice().sort((a, b) => rankOf(a.id) - rankOf(b.id));
+}
+function randomItem(list) {
+  return list[Math.floor(Math.random() * list.length)];
+}
+
 function tenseOrder(keys) {
   const order = Object.keys(TENSES);
   return keys.filter(k => order.includes(k)).sort((a, b) => order.indexOf(a) - order.indexOf(b));
@@ -79,7 +101,7 @@ function tenseOrder(keys) {
 
 // ---------------------------------------------------------- shared state
 const UI_STORE = "spanish-trainer-ui";
-const state = Object.assign({ profile: null, level: "all", direction: "it-es", page: null },
+const state = Object.assign({ profile: null, level: "all", direction: "it-es", order: "random", page: null },
   readJson(UI_STORE, {}));
 
 function readJson(key, fallback) {
@@ -92,7 +114,7 @@ function readJson(key, fallback) {
 }
 function saveUi() {
   try {
-    localStorage.setItem(UI_STORE, JSON.stringify({ profile: state.profile, level: state.level, direction: state.direction }));
+    localStorage.setItem(UI_STORE, JSON.stringify({ profile: state.profile, level: state.level, direction: state.direction, order: state.order }));
   } catch (e) { /* storage unavailable: settings are kept for this session only */ }
 }
 
@@ -187,8 +209,8 @@ function verbTable(verb, compact) {
 
 /** The al/del exercise, used by the grammar page and the prepositions page. */
 function mountContractionExercise(container) {
-  const items = DATA.contractions;
-  let index = Math.floor(Math.random() * items.length);
+  const items = ordered(DATA.contractions);
+  let index = 0;
   function draw() {
     const c = items[index % items.length];
     container.innerHTML = `<p>Completa: <b>${esc(c.gap)}</b> <span class="muted">(${esc(c.parts)})</span></p>` +

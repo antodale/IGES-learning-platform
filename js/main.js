@@ -49,6 +49,11 @@ function renderTopBar() {
     save(); saveUi(); renderTopBar(); refresh({ profileChanged: true });
   };
   $("#level").onchange = e => { state.level = e.target.value; saveUi(); refresh({ levelChanged: true }); };
+  $("#order").value = state.order;
+  $("#order").onchange = e => { state.order = e.target.value; reshuffle(); saveUi(); refresh({ orderChanged: true }); };
+  $("#reshuffle").onclick = () => {
+    state.order = "random"; $("#order").value = "random"; reshuffle(); saveUi(); refresh({ orderChanged: true });
+  };
   $("#topNext").onclick = () => {
     const page = PAGES.find(p => p.id === state.page);
     if (page.next) page.next();

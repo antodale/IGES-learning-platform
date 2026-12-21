@@ -270,3 +270,67 @@ ver,imperativoAfirmativo,ve,vea,veamos,ved,vean,
 ver,imperativoNegativo,no veas,no vea,no veamos,no veáis,no vean,
 ver,condicionalCompuesto,habría visto,habrías visto,habría visto,habríamos visto,habríais visto,habrían visto
 ver,subjuntivoPluscuamperfecto,hubiera visto,hubieras visto,hubiera visto,hubiéramos visto,hubierais visto,hubieran visto
+traer,presente,traigo,traes,trae,traemos,traéis,traen
+traer,indefinido,traje,trajiste,trajo,trajimos,trajisteis,trajeron
+traer,imperfecto,traía,traías,traía,traíamos,traíais,traían
+traer,futuroProximo,voy a traer,vas a traer,va a traer,vamos a traer,vais a traer,van a traer
+traer,futuro,traeré,traerás,traerá,traeremos,traeréis,traerán
+traer,condicional,traería,traerías,traería,traeríamos,traeríais,traerían
+traer,subjuntivo,traiga,traigas,traiga,traigamos,traigáis,traigan
+traer,subjuntivoImperfecto,trajera,trajeras,trajera,trajéramos,trajerais,trajeran
+traer,participio,traído,,,,,
+traer,imperativoAfirmativo,trae,traiga,traigamos,traed,traigan,
+traer,imperativoNegativo,no traigas,no traiga,no traigamos,no traigáis,no traigan,
+traer,perfecto,he traído,has traído,ha traído,hemos traído,habéis traído,han traído
+traer,pluscuamperfecto,había traído,habías traído,había traído,habíamos traído,habíais traído,habían traído
+traer,subjuntivoPerfecto,haya traído,hayas traído,haya traído,hayamos traído,hayáis traído,hayan traído
+traer,condicionalCompuesto,habría traído,habrías traído,habría traído,habríamos traído,habríais traído,habrían traído
+traer,subjuntivoPluscuamperfecto,hubiera traído,hubieras traído,hubiera traído,hubiéramos traído,hubierais traído,hubieran traído
+caer,presente,caigo,caes,cae,caemos,caéis,caen
+caer,indefinido,caí,caíste,cayó,caímos,caísteis,cayeron
+caer,imperfecto,caía,caías,caía,caíamos,caíais,caían
+caer,futuroProximo,voy a caer,vas a caer,va a caer,vamos a caer,vais a caer,van a caer
+caer,futuro,caeré,caerás,caerá,caeremos,caeréis,caerán
+caer,condicional,caería,caerías,caería,caeríamos,caeríais,caerían
+caer,subjuntivo,caiga,caigas,caiga,caigamos,caigáis,caigan
+caer,subjuntivoImperfecto,cayera,cayeras,cayera,cayéramos,cayerais,cayeran
+caer,participio,caído,,,,,
+caer,imperativoAfirmativo,cae,caiga,caigamos,caed,caigan,
+caer,imperativoNegativo,no caigas,no caiga,no caigamos,no caigáis,no caigan,
+caer,perfecto,he caído,has caído,ha caído,hemos caído,habéis caído,han caído
+caer,pluscuamperfecto,había caído,habías caído,había caído,habíamos caído,habíais caído,habían caído
+caer,subjuntivoPerfecto,haya caído,hayas caído,haya caído,hayamos caído,hayáis caído,hayan caído
+caer,condicionalCompuesto,habría caído,habrías caído,habría caído,habríamos caído,habríais caído,habrían caído
+caer,subjuntivoPluscuamperfecto,hubiera caído,hubieras caído,hubiera caído,hubiéramos caído,hubierais caído,hubieran caído
+oír,presente,oigo,oyes,oye,oímos,oís,oyen
+oír,indefinido,oí,oíste,oyó,oímos,oísteis,oyeron
+oír,imperfecto,oía,oías,oía,oíamos,oíais,oían
+oír,futuroProximo,voy a oír,vas a oír,va a oír,vamos a oír,vais a oír,van a oír
+oír,futuro,oiré,oirás,oirá,oiremos,oiréis,oirán
+oír,condicional,oiría,oirías,oiría,oiríamos,oiríais,oirían
+oír,subjuntivo,oiga,oigas,oiga,oigamos,oigáis,oigan
+oír,subjuntivoImperfecto,oyera,oyeras,oyera,oyéramos,oyerais,oyeran
+oír,participio,oído,,,,,
+oír,imperativoAfirmativo,oye,oiga,oigamos,oíd,oigan,
+oír,imperativoNegativo,no oigas,no oiga,no oigamos,no oigáis,no oigan,
+oír,perfecto,he oído,has oído,ha oído,hemos oído,habéis oído,han oído
+oír,pluscuamperfecto,había oído,habías oído,había oído,habíamos oído,habíais oído,habían oído
+oír,subjuntivoPerfecto,haya oído,hayas oído,haya oído,hayamos oído,hayáis oído,hayan oído
+oír,condicionalCompuesto,habría oído,habrías oído,habría oído,habríamos oído,habríais oído,habrían oído
+oír,subjuntivoPluscuamperfecto,hubiera oído,hubieras oído,hubiera oído,hubiéramos oído,hubierais oído,hubieran oído
+andar,presente,ando,andas,anda,andamos,andáis,andan
+andar,indefinido,anduve,anduviste,anduvo,anduvimos,anduvisteis,anduvieron
+andar,imperfecto,andaba,andabas,andaba,andábamos,andabais,andaban
+andar,futuroProximo,voy a andar,vas a andar,va a andar,vamos a andar,vais a andar,van a andar
+andar,futuro,andaré,andarás,andará,andaremos,andaréis,andarán
+andar,condicional,andaría,andarías,andaría,andaríamos,andaríais,andarían
+andar,subjuntivo,ande,andes,ande,andemos,andéis,anden
+andar,subjuntivoImperfecto,anduviera,anduvieras,anduviera,anduviéramos,anduvierais,anduvieran
+andar,participio,andado,,,,,
+andar,imperativoAfirmativo,anda,ande,andemos,andad,anden,
+andar,imperativoNegativo,no andes,no ande,no andemos,no andéis,no anden,
+andar,perfecto,he andado,has andado,ha andado,hemos andado,habéis andado,han andado
+andar,pluscuamperfecto,había andado,habías andado,había andado,habíamos andado,habíais andado,habían andado
+andar,subjuntivoPerfecto,haya andado,hayas andado,haya andado,hayamos andado,hayáis andado,hayan andado
+andar,condicionalCompuesto,habría andado,habrías andado,habría andado,habríamos andado,habríais andado,habrían andado
+andar,subjuntivoPluscuamperfecto,hubiera andado,hubieras andado,hubiera andado,hubiéramos andado,hubierais andado,hubieran andado

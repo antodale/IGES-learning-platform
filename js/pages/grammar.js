@@ -3,7 +3,7 @@
 
 const GRAMMAR_WIDGETS = {
   "verb-tables": el => {
-    el.innerHTML = Object.keys(DATA.conjugations)
+    el.innerHTML = Object.keys(DATA.conjugations).filter(v => DATA.conjugations[v].type === "irregular")
       .map(v => `<details class="tensebox"><summary>${esc(v)}</summary>${verbTable(v)}</details>`).join("");
   },
   "contraction-exercise": el => mountContractionExercise(el),

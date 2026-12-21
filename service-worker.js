@@ -1,6 +1,6 @@
 // Offline support. CACHE and ASSETS are rewritten by build.py: the cache name changes whenever any file
 // changes, so installed copies drop the old cache.
-const CACHE = 'espanol-fcca33c63432';
+const CACHE = 'espanol-30fd7b0c1237';
 const ASSETS = [
   './',
   './index.html',

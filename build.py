@@ -10,7 +10,7 @@ Sources (all UTF-8):
     source/verb_preps.csv       verb + preposition constructions
     source/contractions.csv     a+el=al style exercises
     source/conjugations.csv     full conjugation tables (irregular verbs and the three model verbs)
-    source/regular_verbs.csv    regular verbs whose tables are generated automatically
+    source/verbs.csv            verbs whose tables are generated (regular, stem-changing, -zco, …)
     source/grammar.md           grammar page
 
 Only the Python standard library is used (Python 3.8+).
@@ -215,73 +215,160 @@ ENDINGS["ir"] = dict(ENDINGS["er"], presente=["o", "es", "e", "imos", "ís", "en
 FUTURE = ["é", "ás", "á", "emos", "éis", "án"]
 CONDITIONAL = ["ía", "ías", "ía", "íamos", "íais", "ían"]
 
-# Verbs the generator must refuse: they look regular but are not.
-# Exact matches (short verbs whose ending also appears in regular verbs: "dar" vs "mandar").
-IRREGULAR_EXACT = {"ser", "estar", "ir", "dar", "ver", "haber", "saber", "caber", "andar", "jugar", "oler",
-                   "errar", "erguir", "reír", "freír", "oír"}
-# Suffixes (also catch compounds: obtener, contener, deshacer, devolver, ...).
-IRREGULAR_SUFFIXES = (
-    # irregular stems or participles
-    "tener", "venir", "poner", "hacer", "decir", "traer", "salir", "valer", "querer", "poder", "ducir",
-    "abrir", "cubrir", "escribir", "romper", "volver", "solver", "morir", "prever", "adquirir",
-)
-# Common stem-changing verbs. Matched as suffixes, so a few regular verbs are caught too
-# (presentar, entregar, razonar, interrogar): for those set checked=yes in regular_verbs.csv.
+# ------------------------------------------------------ verb generator
+# source/verbs.csv lists verbs whose tables are generated: columns verb, pattern, participle,
+# compound_of, checked. The rules below cover regular verbs and the systematic irregularities;
+# anything else needs a full table in conjugations.csv.
+PATTERNS = {
+    "": "regular (spelling changes like busqué, cojo, sigo, venzo are automatic)",
+    "e-ie": "pensar → pienso; -ir verbs also sintió, sintamos",
+    "o-ue": "volver → vuelvo; -ir verbs also durmió, durmamos",
+    "u-ue": "jugar → juego",
+    "e-i": "-ir verbs: pedir → pido, pidió, pidamos",
+    "i-í": "-iar with stressed i: enviar → envío",
+    "u-ú": "-uar with stressed u: continuar → continúo",
+    "zco": "vowel + -cer/-cir: conocer → conozco",
+    "ducir": "-ducir: traducir → traduzco, traduje",
+    "uir": "-uir: construir → construyo, construyó",
+    "eer": "-eer: leer → leyó, leído",
+}
+VOWEL_CHANGE = {"e-ie": ("e", "ie"), "o-ue": ("o", "ue"), "u-ue": ("u", "ue"), "e-i": ("e", "i"),
+                "i-í": ("i", "í"), "u-ú": ("u", "ú")}
+TYPE_BY_PATTERN = {"e-ie": "stem", "o-ue": "stem", "u-ue": "stem", "e-i": "stem"}
+
+# Truly irregular verbs: they need a full table, or compound_of for prefixed forms (obtener = ob + tener).
+IRREGULAR_EXACT = {"ser", "estar", "ir", "dar", "ver", "haber", "saber", "caber", "andar", "oler", "errar",
+                   "erguir", "reír", "freír", "sonreír", "oír", "caer", "traer"}
+IRREGULAR_SUFFIXES = ("tener", "venir", "poner", "hacer", "decir", "traer", "salir", "valer", "querer",
+                      "poder", "prever", "caer")
+COMPOUND_BASES = ("tener", "poner", "venir", "hacer", "traer")
+# Regular apart from the participle: the participle column must be filled in.
+NEEDS_PARTICIPLE = ("abrir", "cubrir", "escribir", "romper", "volver", "solver", "morir", "imprimir")
+# Common stem-changing verbs, matched as suffixes. Without a pattern they are refused. A few regular verbs
+# are caught too (presentar, entregar, razonar, pretender): for those set checked=yes.
 STEM_CHANGING_SUFFIXES = (
-    # e -> ie
     "pensar", "empezar", "comenzar", "cerrar", "despertar", "sentar", "calentar", "negar", "nevar", "regar",
-    "fregar", "recomendar", "gobernar", "atravesar", "confesar", "tropezar", "entender", "perder", "encender",
-    "defender", "tender", "sentir", "preferir", "mentir", "divertir", "convertir", "herir", "hervir",
-    "advertir", "sugerir", "referir",
-    # o -> ue
+    "fregar", "recomendar", "gobernar", "atravesar", "confesar", "tropezar", "merendar", "apretar", "temblar",
+    "entender", "tender", "perder", "encender", "defender", "sentir", "preferir", "mentir", "divertir",
+    "convertir", "invertir", "herir", "hervir", "advertir", "sugerir", "referir",
     "contar", "encontrar", "recordar", "mostrar", "costar", "probar", "soñar", "volar", "acostar", "almorzar",
-    "colgar", "rogar", "sonar", "tronar", "forzar", "renovar", "demostrar", "apostar", "acordar", "consolar",
-    "tostar", "mover", "doler", "llover", "morder", "soler", "dormir",
-    # e -> i
+    "colgar", "rogar", "sonar", "tronar", "forzar", "renovar", "apostar", "acordar", "consolar", "soltar",
+    "tostar", "mover", "doler", "llover", "morder", "soler", "dormir", "volver", "solver", "morir", "jugar",
     "pedir", "servir", "repetir", "seguir", "medir", "vestir", "elegir", "competir", "despedir", "impedir",
     "corregir", "gemir", "teñir", "reñir", "concebir",
 )
-# Endings with spelling or accent changes the generator does not handle.
-UNSUPPORTED_ENDINGS = ("guar", "uir", "ger", "gir", "guir", "cer", "cir", "ñer", "ñir", "llir")
-ACCENT_AMBIGUOUS = ("iar", "uar")  # cambiar -> cambio (regular) but enviar -> envío, continuar -> continúo
+UNSUPPORTED_ENDINGS = ("guar", "ñer", "ñir", "llir", "eír", "quir")
+VOWELS = "aeiouáéíóú"
 
 
-def regular_verb_problem(verb, checked):
-    """Return why the generator must not conjugate this verb, or None if it is safe."""
-    if not re.fullmatch(r"[a-zñáéíóú]+(ar|er|ir)", verb):
+def generated_verb_problem(verb, pattern="", participle="", compound_of="", checked="", tables=None):
+    """Return why the generator must not conjugate this verb (as described), or None if it is safe."""
+    if not re.fullmatch(r"[a-zñáéíóúü]+(ar|er|ir|ír)", verb):
         return "must be a single infinitive ending in -ar/-er/-ir (no reflexive -se)"
-    if verb in IRREGULAR_EXACT or verb.endswith(IRREGULAR_SUFFIXES):
-        return "irregular verb: add its full table to conjugations.csv instead"
-    if verb.endswith(STEM_CHANGING_SUFFIXES) and checked != "yes":
-        return ("looks like a stem-changing verb (pensar -> pienso, contar -> cuento). If it is really "
-                "regular (presentar, entregar, razonar), set checked=yes; otherwise add its full table "
-                "to conjugations.csv")
+    if compound_of:
+        if compound_of not in COMPOUND_BASES:
+            return f"compound_of supports only {', '.join(COMPOUND_BASES)}"
+        if tables is not None and compound_of not in tables:
+            return f"{compound_of} needs a full table in conjugations.csv"
+        if verb == compound_of or not verb.endswith(compound_of):
+            return f"a compound must be prefix + {compound_of}"
+        if pattern or participle:
+            return "compound_of cannot be combined with pattern or participle"
+        return None
+    if verb in IRREGULAR_EXACT or verb.endswith(IRREGULAR_SUFFIXES) or verb.endswith("ír"):
+        return "irregular verb: add a full table to conjugations.csv (or use compound_of for obtener, proponer, …)"
+    if pattern not in PATTERNS:
+        return f"unknown pattern {pattern!r} (known: {', '.join(p for p in PATTERNS if p)})"
     if verb.endswith(UNSUPPORTED_ENDINGS):
-        return "spelling change (-cer, -cir, -ger, -gir, -uir, ...): add its full table to conjugations.csv"
-    if verb[-2:] in ("er", "ir") and verb[-3] in "aeiou":
-        return "stem ends in a vowel (leer, caer, ...): add its full table to conjugations.csv"
-    if verb.endswith(ACCENT_AMBIGUOUS) and checked != "yes":
-        return ("-iar/-uar verbs are sometimes stressed on the stem (enviar -> envío). "
-                "If the present is unaccented like cambiar -> cambio, set checked=yes")
+        return "ending not supported by the generator (-guar, -ñer, -eír, …): add a full table"
+    if verb.endswith(NEEDS_PARTICIPLE) and not participle:
+        return "this verb has an irregular participle (escrito, abierto, vuelto, …): fill in the participle column"
+    stem, kind = verb[:-2], verb[-2:]
+    vowel_stem = stem[-1] in VOWELS and not stem.endswith(("gu", "qu"))
+    if pattern in VOWEL_CHANGE and VOWEL_CHANGE[pattern][0] not in stem:
+        return f"pattern {pattern} needs a {VOWEL_CHANGE[pattern][0]!r} in the stem"
+    if pattern == "e-i" and kind != "ir":
+        return "pattern e-i exists only for -ir verbs"
+    if pattern == "i-í" and not verb.endswith("iar") or pattern == "u-ú" and not verb.endswith("uar"):
+        return f"pattern {pattern} is for -{'iar' if pattern == 'i-í' else 'uar'} verbs"
+    if pattern == "zco" and not re.search(r"[aeiou]c[ei]r$", verb):
+        return "pattern zco is for a vowel + -cer/-cir (conocer, parecer)"
+    if pattern == "ducir" and not verb.endswith("ducir"):
+        return "pattern ducir is for -ducir verbs"
+    if pattern == "uir" and (not verb.endswith("uir") or verb.endswith("guir")):
+        return "pattern uir is for -uir verbs (not -guir)"
+    if pattern == "eer" and not verb.endswith("eer"):
+        return "pattern eer is for -eer verbs (leer, creer)"
+    if pattern in ("", "e-ie", "o-ue", "e-i") and kind != "ar" and vowel_stem:
+        return "stem ends in a vowel: use pattern uir or eer, or add a full table"
+    if not pattern:
+        if verb.endswith(STEM_CHANGING_SUFFIXES) and checked != "yes":
+            return ("looks like a stem-changing verb: set pattern (e-ie, o-ue, u-ue, e-i). If it is really "
+                    "regular (presentar, entregar), set checked=yes")
+        if re.search(r"[aeiou]c[ei]r$", verb):
+            return "vowel + -cer/-cir: set pattern zco (conocer) or ducir (traducir)"
+        if verb.endswith(("iar", "uar")) and checked != "yes":
+            return ("-iar/-uar: set pattern i-í / u-ú if the stem is stressed (envío, continúo); "
+                    "if it is unaccented like cambio, estudio, set checked=yes")
     return None
 
 
-def conjugate_regular(verb):
-    """Full table for a regular verb, including -car/-gar/-zar spelling changes."""
+def _change_last(stem, old, new):
+    i = stem.rfind(old)
+    return stem[:i] + new + stem[i + len(old):]
+
+
+def _join(base, ending, kind, pattern):
+    """Stem + ending, applying Spanish spelling rules at the boundary."""
+    if pattern in ("uir", "eer"):
+        if pattern == "uir" and ending[0] in "aáoóeé":
+            return base + "y" + ending            # construyo, construya, construye
+        if ending.startswith(("ió", "ie", "ié")):
+            return base + "y" + ending[1:]        # construyó, leyeron, leyera
+        if pattern == "eer" and ending[0] == "i":
+            return base + "í" + ending[1:]        # leíste, leímos
+    hard = ending[0] in "aáoó"                    # before a/o
+    if kind == "ar" and not hard:                 # before e: c→qu, g→gu, z→c
+        for old, new in (("c", "qu"), ("g", "gu"), ("z", "c")):
+            if base.endswith(old):
+                return base[: -len(old)] + new + ending
+    if kind != "ar" and hard:                     # before a/o
+        if pattern in ("zco", "ducir") and base.endswith("c"):
+            return base[:-1] + "zc" + ending      # conozco, traduzca
+        if base.endswith("gu"):
+            return base[:-2] + "g" + ending       # sigo, distinga
+        if base.endswith("g"):
+            return base[:-1] + "j" + ending       # cojo, elija
+        if base.endswith("c"):
+            return base[:-1] + "z" + ending       # venzo, convenza
+    return base + ending
+
+
+def conjugate(verb, pattern="", participle=""):
+    """Full table for a verb accepted by generated_verb_problem()."""
     stem, kind = verb[:-2], verb[-2:]
     e = ENDINGS[kind]
-    # Before "e" (subjunctive, yo-indefinido of -ar verbs): c -> qu, g -> gu, z -> c.
-    soft = stem
-    if kind == "ar":
-        for old, new in (("c", "qu"), ("g", "gu"), ("z", "c")):
-            if stem.endswith(old):
-                soft = stem[: -len(old)] + new
-    presente = [stem + x for x in e["presente"]]
-    indefinido = [stem + x for x in e["indefinido"]]
-    if kind == "ar":
-        indefinido[0] = soft + "é"
-    subjuntivo = [soft + x for x in e["subjuntivo"]]
-    participio = stem + e["participio"]
+    strong = weak = stem
+    if pattern in VOWEL_CHANGE:
+        strong = _change_last(stem, *VOWEL_CHANGE[pattern])
+        if kind == "ir" and pattern in ("e-ie", "e-i"):
+            weak = _change_last(stem, "e", "i")
+        elif kind == "ir" and pattern == "o-ue":
+            weak = _change_last(stem, "o", "u")
+    j = lambda base, end: _join(base, end, kind, pattern)
+    stressed = (0, 1, 2, 5)  # yo, tú, él, ellos: the forms stressed on the stem
+
+    presente = [j(strong if i in stressed else stem, x) for i, x in enumerate(e["presente"])]
+    subjuntivo = [j(strong if i in stressed else weak, x) for i, x in enumerate(e["subjuntivo"])]
+    if pattern == "ducir":
+        pret = stem[:-1] + "j"
+        indefinido = [pret + x for x in ("e", "iste", "o", "imos", "isteis", "eron")]
+        subj_imp = [pret + x for x in ("era", "eras", "era", "éramos", "erais", "eran")]
+    else:
+        indefinido = [j(weak if i in (2, 5) else stem, x) for i, x in enumerate(e["indefinido"])]
+        subj_imp = [j(weak, x) for x in e["subjuntivoImperfecto"]]
+    if not participle:
+        participle = stem + ("ído" if pattern == "eer" else e["participio"])
     forms = {
         "presente": presente,
         "indefinido": indefinido,
@@ -290,29 +377,60 @@ def conjugate_regular(verb):
         "futuro": [verb + x for x in FUTURE],
         "condicional": [verb + x for x in CONDITIONAL],
         "subjuntivo": subjuntivo,
-        "subjuntivoImperfecto": [stem + x for x in e["subjuntivoImperfecto"]],
-        "participio": [participio],
+        "subjuntivoImperfecto": subj_imp,
+        "participio": [participle],
         "imperativoAfirmativo": [presente[2], subjuntivo[2], subjuntivo[3], verb[:-1] + "d", subjuntivo[5]],
         "imperativoNegativo": ["no " + subjuntivo[i] for i in (1, 2, 3, 4, 5)],
     }
     for tense, aux in HABER.items():
-        forms[tense] = [f"{a} {participio}" for a in aux]
+        forms[tense] = [f"{a} {participle}" for a in aux]
     return forms
 
 
-def load_regular_verbs(tables, problems):
+def conjugate_regular(verb):
+    """Kept for the tests and for readers: a regular verb is just pattern ''."""
+    return conjugate(verb)
+
+
+ACCENTED_IMPERATIVE = {"ten": "tén", "pon": "pón", "ven": "vén"}  # obtén, propón, convén
+
+
+def conjugate_compound(verb, base, base_forms):
+    """obtener = 'ob' + every form of tener (the prefix goes on the last word: 'he obtenido')."""
+    prefix = verb[: -len(base)]
     out = {}
-    for where, r in read_csv(SRC / "regular_verbs.csv", ["verb"], problems):
+    for tense, forms in base_forms.items():
+        new = []
+        for i, f in enumerate(forms):
+            words = f.split(" ")
+            last = words[-1]
+            if tense == "imperativoAfirmativo" and i == 0 and last in ACCENTED_IMPERATIVE:
+                last = ACCENTED_IMPERATIVE[last]
+            words[-1] = prefix + last
+            new.append(" ".join(words))
+        out[tense] = new
+    return out
+
+
+def load_generated_verbs(tables, problems):
+    """Return {verb: (forms, type)} for source/verbs.csv."""
+    out = {}
+    for where, r in read_csv(SRC / "verbs.csv", ["verb", "pattern", "participle", "compound_of", "checked"], problems):
         verb = r["verb"].lower()
-        why = regular_verb_problem(verb, r.get("checked", "").lower())
+        args = dict(pattern=r["pattern"], participle=r["participle"].lower(),
+                    compound_of=r["compound_of"].lower(), checked=r["checked"].lower())
+        why = generated_verb_problem(verb, tables=tables, **args)
         if why:
             problems.error(where, f"{verb}: {why}")
         elif verb in tables:
             problems.error(where, f"{verb} already has a full table in conjugations.csv")
         elif verb in out:
             problems.error(where, f"{verb} listed twice")
+        elif args["compound_of"]:
+            out[verb] = (conjugate_compound(verb, args["compound_of"], tables[args["compound_of"]]), "irregular")
         else:
-            out[verb] = conjugate_regular(verb)
+            kind = TYPE_BY_PATTERN.get(args["pattern"], "special" if args["pattern"] or args["participle"] else "regular")
+            out[verb] = (conjugate(verb, args["pattern"], args["participle"]), kind)
     return out
 
 
@@ -410,14 +528,14 @@ def check_index_scripts(problems):
 def build(check_only=False):
     problems = Problems()
     tables = load_conjugations(problems)
-    regular = load_regular_verbs(tables, problems)
+    generated = load_generated_verbs(tables, problems)
     content = {
         "vocab": load_vocab(problems),
         "sentences": load_sentences(problems),
         "verbPreps": load_verb_preps(problems),
         "contractions": load_contractions(problems),
-        "conjugations": {**{v: {"forms": f} for v, f in tables.items()},
-                         **{v: {"forms": f, "generated": True} for v, f in regular.items()}},
+        "conjugations": {**{v: {"forms": f, "type": "irregular"} for v, f in tables.items()},
+                         **{v: {"forms": f, "type": t} for v, (f, t) in generated.items()}},
         "grammar": load_grammar(problems),
     }
     collect_levels(content)
@@ -433,7 +551,7 @@ def build(check_only=False):
 
     summary = (f"{len(content['vocab'])} words, {len(content['sentences'])} sentences, "
                f"{len(content['verbPreps'])} verb+preposition, {len(content['contractions'])} contractions, "
-               f"{len(content['conjugations'])} verbs ({len(regular)} generated), "
+               f"{len(content['conjugations'])} verbs ({len(generated)} generated), "
                f"{len(content['grammar'])} grammar topics, levels {content['levels']}")
     if check_only:
         print("OK:", summary)

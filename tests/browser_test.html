@@ -49,7 +49,9 @@ async function run() {
   // ---- 2. vocabulary
   check("card rendered", q("#card .prompt"), q("#card").innerHTML.slice(0, 200));
   setValue("#level", "B1");
-  check("B1 filter: 12 words", q("#count").textContent.startsWith("12 parole"), q("#count").textContent);
+  const nB1 = ev("DATA.vocab.filter(v => v.level === 'B1').length"), nAll = ev("DATA.vocab.length");
+  check("at least 400 B1 words", nB1 >= 400, nB1);
+  check("B1 filter", q("#count").textContent.startsWith(nB1 + " parole"), q("#count").textContent);
   let v = ev("vocabList()")[ev("vocab.index")];
   typeAndClick("#answer", ev(`acceptedFor(DATA.vocab.find(x => x.id === "${v.id}"), "it-es")`)[0], "#check");
   check("correct answer accepted", q("#card").className.includes("is-correct"), q("#card").className);
@@ -69,7 +71,18 @@ async function run() {
   check("then the skipped list is empty", q("#card .empty"), q("#count").textContent);
   setValue("#mode", "all");
   setValue("#level", "all");
-  check("all levels: 1989 words", q("#count").textContent.startsWith("1989 parole"), q("#count").textContent);
+  check("all levels: every word", q("#count").textContent.startsWith(nAll + " parole"), q("#count").textContent);
+  // random order (default) vs fixed order
+  const firstIds = () => ev("vocabList().slice(0, 20).map(v => v.id).join()");
+  const fixedIds = ev("DATA.vocab.slice(0, 20).map(v => v.id).join()");
+  check("random order by default", ev("state.order") === "random" && firstIds() !== fixedIds);
+  const before = firstIds();
+  q("#reshuffle").click();
+  check("reshuffle changes the order", firstIds() !== before);
+  setValue("#order", "fixed");
+  check("fixed order = list order", firstIds() === fixedIds && q("#card .prompt").textContent.includes("uomo"), q("#card .prompt").textContent);
+  setValue("#order", "random");
+  check("sentences in random order", ev("sentencePool().slice(0, 15).map(s => s.id).join()") !== ev("DATA.sentences.slice(0, 15).map(s => s.id).join()"));
   check("conjunction filter hidden for other groups", w.getComputedStyle(q("#conjFilter").closest("label")).display === "none");
   setValue("#group", "Konjunktionen");
   check("conjunction type filter visible", w.getComputedStyle(q("#conjFilter").closest("label")).display !== "none");
@@ -95,7 +108,8 @@ async function run() {
   // ---- 3. sentences
   q("#nav-sentences").click();
   check("sentences page", !q("#page-sentences").hidden && q(".sentence"));
-  const s0 = ev("sentencePool()[0]");
+  while (ev("sentencePool()[sent.index % sentencePool().length]").id !== "s001") q("#nextSentence").click();
+  const s0 = ev("sentencePool()[sent.index % sentencePool().length]");
   typeAndClick("#sentenceAnswer", s0.es[0].toUpperCase().replace(/[.¿?]/g, ""), "#checkSentence");
   check("sentence: correct (case/punctuation ignored)", q(".sentence-answer-result.is-correct"), q("#sentenceResult").innerHTML);
   check("migrated wrong s001 removed after correct answer", !ev("profileData().sentenceWrong").includes("s001"));
@@ -118,7 +132,18 @@ async function run() {
 
   // ---- 4. verbs
   q("#nav-verbs").click();
-  check("26 verbs listed", qa("[data-verb]").length === 26, qa("[data-verb]").length);
+  const nVerbs = ev("Object.keys(DATA.conjugations).length");
+  check("at least 100 verbs", nVerbs >= 100, nVerbs);
+  check("all verbs listed", qa("[data-verb]").length === nVerbs, qa("[data-verb]").length);
+  setValue("#verbSearch", "dormire", "input");
+  const visible = qa("[data-verb]").filter(b => !b.hidden).map(b => b.dataset.verb);
+  check("verb search by Italian meaning", visible.includes("dormir") && visible.length < 5, visible);
+  setValue("#verbSearch", "", "input");
+  q("#randomVerb").click();
+  check("random verb starts a quiz", ev("verbsPage.quiz") && q("#conjAnswer"), q("#page-verbs").textContent.slice(0, 80));
+  q("#nav-verbs").click();
+  check("Italian meaning in quiz title", (q("[data-verb=pensar]").click(), q("#page-verbs h2").textContent.includes("pensare")), q("#page-verbs h2").textContent);
+  q("#nav-verbs").click();
   check("review button shows 1 mistake", q("#reviewConj").textContent.includes("(1)"), q("#reviewConj").textContent);
   q("[data-verb=buscar]").click();
   typeAndClick("#conjAnswer", ev("verbsPage.quiz.questions[0].answer"), "#submitConj");
@@ -140,7 +165,7 @@ async function run() {
   // ---- 5. grammar
   q("#nav-grammar").click();
   check("5 grammar topics", qa("#page-grammar .grammarbox").length === 5, qa("#page-grammar .grammarbox").length);
-  check("verb table widget", qa("#page-grammar [data-widget=verb-tables] > details").length === 26);
+  check("verb table widget (irregular verbs)", qa("#page-grammar [data-widget=verb-tables] > details").length === ev("Object.values(DATA.conjugations).filter(c => c.type === 'irregular').length"));
   const ce = q("#page-grammar [data-widget=contraction-exercise]");
   const c = ev("DATA.contractions").find(x => ce.textContent.includes(x.gap));
   ce.querySelector("input").value = c.answer; ce.querySelector('[data-act="check"]').click();
@@ -166,7 +191,7 @@ async function run() {
   q("#trainSaved").click();
   check("saved training on vocab page", !q("#page-learn").hidden && q("#count").textContent.startsWith("2 parole"), q("#count").textContent);
   q("#nav-learn").click();
-  check("menu ends saved training", q("#count").textContent.startsWith("1989"), q("#count").textContent);
+  check("menu ends saved training", q("#count").textContent.startsWith(nAll + " parole"), q("#count").textContent);
 
   // ---- 8. profiles and persistence
   q("#addProfile").click();
